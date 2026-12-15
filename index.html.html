@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>کتابخانه صنف هشتم</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Tahoma,Arial;background:#f1f5f9;color:#1e293b}
+header{background:#173b69;color:white;padding:34px 18px;text-align:center}
+main{max-width:900px;margin:28px auto;padding:0 16px}
+.card,.dialog{background:white;padding:22px;border-radius:16px;margin-bottom:16px;box-shadow:0 3px 15px #00000010}
+h2,h3{color:#173b69}a{color:#1769aa;text-decoration:none}footer{text-align:center;padding:24px;color:#64748b}
+.overlay{position:fixed;inset:0;background:#0a1423b8;display:none;align-items:center;justify-content:center;padding:18px;z-index:10}
+.dialog{width:min(100%,480px);border-radius:20px;padding:25px}
+.dialog p{line-height:1.9;color:#475569}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+button{border:0;border-radius:11px;padding:12px 17px;font-size:14px;font-weight:bold;cursor:pointer}
+.accept{background:#173b69;color:white}.reject{background:#e2e8f0;color:#1e293b}
+.policy{display:inline-block;margin-top:14px}.small{font-size:12px;color:#64748b}
+@media(max-width:480px){.actions button{width:100%}}
+</style>
+</head>
+<body>
+<header><h1>📚 کتابخانه صنف هشتم</h1><p>کتاب‌های درسی نصاب افغانستان</p></header>
+<main>
+<section class="card"><h2>به کتابخانه خوش آمدید!</h2><p>مرکز آنلاین کتاب‌های درسی صنف هشتم. فهرست کتاب‌ها و لینک‌های دانلود به‌زودی اضافه می‌شوند.</p></section>
+<section class="card"><h3>🔒 حریم خصوصی</h3><a href="privacy.html">مشاهده Privacy Policy</a></section>
+<section class="card"><h3>🍪 سیاست کوکی‌ها</h3><a href="cookies.html">مشاهده Cookies Policy</a></section>
+</main>
+<footer>© 2026 Class 8 Library</footer>
+<div class="overlay" id="consentBox" role="dialog" aria-modal="true" aria-labelledby="consentTitle">
+<div class="dialog">
+<h2 id="consentTitle">🍪 حریم خصوصی و کوکی‌ها</h2>
+<p>در نسخه فعلی از کوکی تبلیغاتی یا ابزار آمارگیری استفاده نمی‌کنیم. فقط انتخاب شما درباره این پیام را در حافظه محلی مرورگر ذخیره می‌کنیم. می‌توانید قبول کنید یا موارد اختیاری را رد کنید.</p>
+<div class="actions">
+<button class="accept" id="acceptBtn">قبول همه (Accept)</button>
+<button class="reject" id="rejectBtn">قبول ندارم (Reject optional)</button>
+</div>
+<a class="policy" href="cookies.html">خواندن سیاست کوکی‌ها</a><br>
+<a class="policy" href="privacy.html">خواندن سیاست حریم خصوصی</a>
+<p class="small">انتخاب شما روی همین دستگاه ذخیره می‌شود.</p>
+</div></div>
+<script>
+(function(){
+ const box=document.getElementById('consentBox');
+ if(!localStorage.getItem('class8_privacy_choice')) box.style.display='flex';
+ function saveChoice(choice){
+  localStorage.setItem('class8_privacy_choice',choice);
+  box.style.display='none';
+ }
+ document.getElementById('acceptBtn').addEventListener('click',()=>saveChoice('accepted'));
+ document.getElementById('rejectBtn').addEventListener('click',()=>saveChoice('rejected_optional'));
+})();
+</script>
+</body></html>
